@@ -28,12 +28,27 @@
 
 Тексты героев прогнаны через [Typograf](https://github.com/typograf/typograf). Он расставил неразрывные пробелы после предлогов и союзов, правильные кавычки, тире и многоточия. Правило `ru/punctuation/ano` отключено: после многоточия оно добавляло лишнюю запятую перед «но».
 
+## Как устроено
+
+Сайт написан на PHP и работает на Vercel через runtime [vercel-php](https://github.com/juicyfx/vercel-php) (PHP 8.5).
+
+- `api/index.php` — точка входа: разбирает `?drawer=` и `?hero=`, отдаёт страницу.
+- `src/render.php` и `src/templates/` — шкаф, ящики, папки и досье собираются на сервере.
+- `data/heroes.json` — данные 44 героев.
+- `public/` — статика: `style.css`, `script.js`, картинки и звуки.
+
+Сервер отдаёт готовую страницу: ссылка `?hero=abrams` открывается сразу с досье и своим заголовком вкладки. Досье всех героев лежат в странице в элементах `<template>`, и `script.js` подставляет их в окно без запросов к серверу. Папки сделаны ссылками, поэтому досье открываются даже без JavaScript.
+
 ## Как запустить
 
-Сборки и зависимостей нет: только HTML, CSS и JavaScript.
+Нужен PHP 8.1 или новее.
 
 ```bash
 git clone git@github.com:Gcutter5509/DeadlockDossier.git
+cd DeadlockDossier
+php -S localhost:8000 -t public api/index.php
 ```
 
-Дальше откройте `index.html` в браузере.
+Дальше откройте http://localhost:8000.
+
+Деплой: `vercel deploy --prod`. Настройки runtime и маршрутов лежат в `vercel.json`.

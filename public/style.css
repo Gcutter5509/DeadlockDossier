@@ -9,6 +9,21 @@
    под размеры веб-шрифта, — после загрузки строки не «прыгают».
    ========================================================================== */
 
+/* Символы интерфейса (✕ ★ ← →) — подмножества шрифтов Noto (SIL OFL 1.1),
+   см. assets/fonts/CREDITS.md. Скачиваются, только если символ есть на странице. */
+@font-face {
+  font-family: "Dossier Symbols";
+  src: url("assets/fonts/noto-sans-symbols2-subset.woff2") format("woff2");
+  unicode-range: U+2605, U+2715;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dossier Symbols";
+  src: url("assets/fonts/noto-sans-math-arrows.woff2") format("woff2");
+  unicode-range: U+2190, U+2192;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Old Standard TT fallback";
   src: local("Times New Roman"), local("Times New Roman Regular"), local("TimesNewRoman-Regular"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
@@ -101,14 +116,17 @@
     --ink-red: #a82628;
     --ink-stamp: #b82224;
 
-    --font-heading: 'Playfair Display', 'Playfair Display fallback', Georgia, serif;
-    --font-typewriter: 'Special Elite', 'Special Elite fallback', Courier, monospace;
-    --font-mono: 'Share Tech Mono', 'Share Tech Mono fallback', 'Courier New', monospace;
+    /* У Special Elite и Share Tech Mono нет кириллицы и знака №: эти символы
+       берутся из IBM Plex Mono, а не из случайного системного шрифта.
+       'Dossier Symbols' — стрелки, звезда и крестик, которых нет ни в одном шрифте ниже. */
+    --font-heading: 'Playfair Display', 'Dossier Symbols', 'Playfair Display fallback', Georgia, serif;
+    --font-typewriter: 'Special Elite', 'IBM Plex Mono', 'Dossier Symbols', 'Special Elite fallback', Courier, monospace;
+    --font-mono: 'Share Tech Mono', 'IBM Plex Mono', 'Dossier Symbols', 'Share Tech Mono fallback', 'Courier New', monospace;
 
-    /* Шрифты досье — все с кириллицей (у Special Elite / Share Tech Mono её нет) */
-    --doc-serif: 'Old Standard TT', 'Old Standard TT fallback', 'PT Serif', Georgia, serif;   /* текст документа */
-    --doc-mono: 'IBM Plex Mono', 'IBM Plex Mono fallback', 'PT Mono', 'Courier New', monospace; /* машинопись */
-    --doc-title: 'Forum', 'Forum fallback', 'Old Standard TT', Georgia, serif;     /* заголовок дела */
+    /* Шрифты досье — все с кириллицей */
+    --doc-serif: 'Old Standard TT', 'Dossier Symbols', 'Old Standard TT fallback', 'PT Serif', Georgia, serif;   /* текст документа */
+    --doc-mono: 'IBM Plex Mono', 'Dossier Symbols', 'IBM Plex Mono fallback', 'PT Mono', 'Courier New', monospace; /* машинопись */
+    --doc-title: 'Forum', 'Dossier Symbols', 'Forum fallback', 'Old Standard TT', Georgia, serif;     /* заголовок дела */
     --doc-stamp: 'Rubik Mono One', 'Rubik Mono One fallback', 'IBM Plex Mono', monospace;   /* резиновый штамп */
 
     /* Цвета краёв страницы — для бесшовной «резинки», если браузер её всё же показывает */
@@ -309,6 +327,7 @@ body::before {
     border: none;
     color: #8fa0af;
     cursor: pointer;
+    font-family: var(--font-mono);
     font-size: 0.9rem;
     padding: 0 4px;
 }
@@ -683,8 +702,12 @@ body.modal-open { overflow: hidden; }
     --depth: 1;
     --lift: 0px;
     position: relative;
+    display: block;
     flex: 0 0 26px;
     height: 26px;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
     cursor: pointer;
     outline: none;
     /* Дальние папки уже и темнее — перспектива внутри ниши */
@@ -1757,6 +1780,7 @@ body:not(.cabinet-ready) .cell { transition: none; }
 /* Вымаранные фрагменты: значения, которых нет в исходных данных */
 .redacted {
     display: inline-block;
+    font-family: var(--doc-mono);
     background: #1d1a17;
     color: transparent;
     border-radius: 1px;
